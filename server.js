@@ -26,7 +26,23 @@ const corsOptions = {
     if (!origin) return callback(null, true);
     
     // Allow any localhost origin for development
-    if (origin.startsWith('http://localhost:') || origin.startsWith('https://localhost:')) {
+    if (origin && (origin.startsWith('http://localhost:') || origin.startsWith('https://localhost:'))) {
+      return callback(null, true);
+    }
+    
+    // Allow your production frontend domain (update this with your actual domain)
+    const allowedOrigins = [
+      'https://your-flutter-app.netlify.app',
+      'https://your-flutter-app.vercel.app',
+      'https://your-custom-domain.com'
+    ];
+    
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    
+    // For development, allow all origins (remove this in production if needed)
+    if (process.env.NODE_ENV !== 'production') {
       return callback(null, true);
     }
     
